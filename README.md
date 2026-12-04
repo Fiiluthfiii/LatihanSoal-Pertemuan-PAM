@@ -14,7 +14,6 @@ LaporKampus adalah aplikasi untuk melaporkan kerusakan fasilitas kampus, misalny
 | `shared` | Kode utama LaporKampus yang dipakai bersama Android dan desktop |
 | `androidApp` | Pembuka aplikasi untuk Android |
 | `desktopApp` | Pembuka aplikasi untuk desktop, plus tugas `ambilGambar` untuk screenshot |
-| `latihan` | Latihan console tiap minggu (coroutine, flow, koleksi, json, dan lain-lain) |
 | `handson` | Hands-on P1 sampai P11 dari dosen, sudah dipindah ke versi library yang sama |
 | `gambar` | Screenshot aplikasi |
 
@@ -23,7 +22,6 @@ LaporKampus adalah aplikasi untuk melaporkan kerusakan fasilitas kampus, misalny
 - Desktop: `./gradlew :desktopApp:run`
 - Android: `./gradlew :androidApp:installDebug`
 - Test LaporKampus: `./gradlew :shared:jvmTest`
-- Latihan console: `./gradlew :latihan:run --args="p2-coroutine"` (nama latihan lain muncul kalau `--args` dikosongkan)
 - Menu hands-on: `./gradlew :handson:run`
 - Test hands-on P11 dan coverage: `./gradlew :handson:jvmTest :handson:koverLogJvm`
 
@@ -55,7 +53,22 @@ Asisten (RuteAsisten)
 Profil (RuteProfil)
 ```
 
-Semua rute ada di `shared/src/commonMain/kotlin/com/hanung/laporkampus/navigasi/Rute.kt`. Rute detail membawa `id` laporan, jadi layar detail tahu laporan mana yang harus dibuka.
+Kode tugas diatur per folder `Pertemuan-1` sampai `Pertemuan-10`. Source yang sudah dikerjakan untuk Pertemuan 2 dan 3 terhubung ke module `shared` agar dapat dikompilasi Android dan desktop.
+
+## Jawaban Soal Deklaratif dan Compose
+
+Pembagian folder tugas per pertemuan tersedia di `Pertemuan-1` sampai `Pertemuan-10`. Implementasi Pertemuan 3 tetap menggunakan source set `shared` agar satu kode dapat dikompilasi untuk Android dan desktop; daftar file dan cakupannya dijelaskan di `Pertemuan-3/README.md`. Soal untuk pertemuan lain perlu diberikan sebelum kodenya dibuat supaya implementasinya tidak mengarang materi.
+
+Implementasi soal ada di package `com.example.mobileappminggu1` milik proyek ini:
+
+- `ui/SapaanPelapor.kt` dan `ui/TombolAksi.kt` mengerjakan Bagian 1.
+- `ui/LayarDaftar.kt`, `ui/BarisLokasi.kt`, dan `ui/LabelStatus.kt` mengerjakan Bagian 2, termasuk urutan modifier pada `FotoLaporan`.
+- `ui/KartuLaporan.kt` dan `ui/LayarUtama.kt` mengerjakan Bagian 3. `LayarUtama` memakai `filter` lalu `sortedByDescending` untuk laporan aktif terbaru.
+- `data/ContohLaporan.kt` berisi pembuat data dan fungsi `ulangi(kali, aksi: (Int) -> Unit)` versi proyek ini.
+
+Pada soal Bagian 1 nomor 2, pemanggilan `SapaanPelapor` dari fungsi biasa memang menghasilkan error `@Composable invocations can only happen from the context of a @Composable function`. Perbaikannya adalah memberi anotasi `@Composable` pada fungsi pemanggil, seperti `App` dan `LayarUtama`.
+
+Untuk perbandingan performa, `LayarDaftar` menggunakan `Column` + `forEach`, sedangkan `LayarDaftarLazy` menggunakan `LazyColumn`. Keduanya dapat diuji dengan `buatContohLaporan(200)`.
 
 ## Alamat API
 
@@ -74,27 +87,13 @@ Struktur latihan dibuat mengikuti referensi folder teman:
 
 | Folder/file | Kegunaan |
 | --- | --- |
-| `shared/.../model/Laporan.kt` | Model `Laporan`, `StatusLaporan`, `label()`, `ringkas()`, dan `adaFoto()` |
-| `shared/.../data/SumberLaporanPalsu.kt` | `ambilRiwayat`, `muatDetail` dengan `Dispatchers.IO`, dan Flow `pantau` |
-| `latihan/src/main/kotlin/P2Coroutine.kt` | Jawaban coroutine, delay 1500 ms, async/await berurutan dan bersamaan |
-| `latihan/src/main/kotlin/P2Flow.kt` | Jawaban dua kali `collect`, filter-map, dan tiga status Flow |
-| `latihan/src/main/kotlin/Main.kt` | Menu untuk menjalankan latihan |
+| `Pertemuan-2/src/commonMain/.../model/Laporan.kt` | Model `Laporan`, `StatusLaporan`, `label()`, `ringkas()`, dan `adaFoto()` |
+| `Pertemuan-2/src/commonMain/.../data/SumberLaporanPalsu.kt` | `ambilRiwayat`, `muatDetail` dengan `Dispatchers.IO`, dan Flow `pantau` |
+| `Pertemuan-2/src/main/kotlin/P2Coroutine.kt` | Jawaban coroutine, delay 1500 ms, async/await berurutan dan bersamaan |
+| `Pertemuan-2/src/main/kotlin/P2Flow.kt` | Jawaban dua kali `collect`, filter-map, dan tiga status Flow |
+| `Pertemuan-2/src/main/kotlin/Main.kt` | Menu latihan Pertemuan 2 |
 
-Jalankan dengan:
+Kode console Pertemuan 2 berada di folder `Pertemuan-2/src/main/kotlin` dan menjadi bagian dari source tugas pertemuan tersebut.
 
-```text
-./gradlew :latihan:run --args="p2-coroutine"
-./gradlew :latihan:run --args="p2-flow"
-```
-
-### Jawaban Latihan Pertemuan 2
-
-Kode jawaban diletakkan di `shared/src/commonMain/kotlin/com/example/mobileappminggu1/model/Laporan.kt` dan `LatihanPertemuan2.kt`.
-
-- Bagian 1: model `Laporan`, `StatusLaporan` sealed, `label()`, `ringkas()`, dan `adaFoto()` tanpa `!!`.
-- Bagian 2: `delay(1500)`, `async/await`, dan `muatDetail` dengan `withContext(Dispatchers.IO)`.
-- Bagian 3: `SumberLaporanPalsu.pantau()` mengirim status Menunggu, Diproses, lalu Selesai; `filter` harus dilakukan sebelum `map` karena setelah `map` data sudah menjadi `String`.
-
-Test jawaban tersedia di `shared/src/commonTest/kotlin/com/example/mobileappminggu1/LatihanPertemuan2Test.kt`.
 
 

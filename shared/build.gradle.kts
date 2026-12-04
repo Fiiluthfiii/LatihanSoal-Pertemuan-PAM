@@ -32,6 +32,11 @@ kotlin {
     }
     
     sourceSets {
+        // Source tugas Pertemuan 3 disimpan di folder pertemuannya agar mudah dibuka.
+        commonMain {
+            kotlin.srcDir("../Pertemuan-2/src/commonMain/kotlin")
+            kotlin.srcDir("../Pertemuan-3/src/commonMain/kotlin")
+        }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
