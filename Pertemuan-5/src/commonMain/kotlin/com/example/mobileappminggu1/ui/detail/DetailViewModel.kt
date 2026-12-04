@@ -2,7 +2,7 @@ package com.example.mobileappminggu1.ui.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mobileappminggu1.data.RepositoriPertemuan4
+import com.example.mobileappminggu1.data.RepositoriDetail
 import com.example.mobileappminggu1.model.Laporan
 import com.example.mobileappminggu1.model.StatusLaporan
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +18,7 @@ sealed interface DetailUiState {
 
 class DetailViewModel(
     private val id: Int,
-    private val repositori: RepositoriPertemuan4,
+    private val repositori: RepositoriDetail,
 ) : ViewModel() {
     val state: StateFlow<DetailUiState> = repositori.pantauSatu(id)
         .map { laporan ->

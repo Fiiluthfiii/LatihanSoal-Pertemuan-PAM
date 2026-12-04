@@ -39,10 +39,15 @@ kotlin {
             kotlin.srcDir("../Pertemuan-3/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-4/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-5/src/commonMain/kotlin")
+            kotlin.srcDir("../Pertemuan-6/src/commonMain/kotlin")
         }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+            implementation(libs.ktor.client.android)
+        }
+        jvmMain.dependencies {
+            implementation(libs.ktor.client.cio)
         }
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
@@ -56,9 +61,15 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.navigation.compose)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+        commonTest {
+            kotlin.srcDir("../Pertemuan-6/src/commonTest/kotlin")
         }
     }
 }
