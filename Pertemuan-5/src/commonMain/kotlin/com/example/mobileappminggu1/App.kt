@@ -28,7 +28,7 @@ import com.example.mobileappminggu1.data.jaringan.buatHttpClient
 import com.example.mobileappminggu1.data.local.DatabaseDriverFactory
 import com.example.mobileappminggu1.data.local.LaporanDatabase
 import com.example.mobileappminggu1.data.SumberLaporanOffline
-import com.example.mobileappminggu1.ai.AsistenPalsu
+import com.example.mobileappminggu1.di.semuaModule
 import com.example.mobileappminggu1.navigasi.RuteBeranda
 import com.example.mobileappminggu1.navigasi.RuteAsisten
 import com.example.mobileappminggu1.navigasi.RuteDetail
@@ -42,6 +42,8 @@ import com.example.mobileappminggu1.ui.detail.DetailViewModel
 import com.example.mobileappminggu1.ui.detail.LayarDetail
 import com.example.mobileappminggu1.ui.asisten.AsistenViewModel
 import com.example.mobileappminggu1.ui.asisten.LayarAsistenP9
+import org.koin.compose.KoinApplication
+import org.koin.compose.viewmodel.koinViewModel
 import kotlinx.coroutines.launch
 
 private data class Tab(val nama: String, val rute: Any)
@@ -54,7 +56,8 @@ private val tabBawah = listOf(
 
 @Composable
 fun App(databaseDriverFactory: DatabaseDriverFactory) {
-    MaterialTheme {
+    KoinApplication(application = { modules(semuaModule) }) {
+        MaterialTheme {
         val nav = rememberNavController()
         val scope = rememberCoroutineScope()
         val database = remember { LaporanDatabase(databaseDriverFactory.createDriver()) }
@@ -125,7 +128,7 @@ fun App(databaseDriverFactory: DatabaseDriverFactory) {
                     }
                 }
                 composable<RuteAsisten> {
-                    val viewModel = remember { AsistenViewModel(AsistenPalsu()) }
+                    val viewModel: AsistenViewModel = koinViewModel()
                     LayarAsistenP9(viewModel)
                 }
                 composable<RuteForm> {
@@ -142,6 +145,7 @@ fun App(databaseDriverFactory: DatabaseDriverFactory) {
                     LayarDetail(viewModel, onKembali = { nav.popBackStack() })
                 }
             }
+        }
         }
     }
 }

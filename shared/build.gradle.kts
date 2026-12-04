@@ -70,6 +70,7 @@ kotlin {
         jvmMain {
             kotlin.srcDir("../Pertemuan-7/src/jvmMain/kotlin")
             kotlin.srcDir("../Pertemuan-8/src/jvmMain/kotlin")
+            kotlin.srcDir("../Pertemuan-10/src/jvmMain/kotlin")
         }
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
@@ -88,12 +89,18 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.sqldelight.runtime)
             implementation(libs.sqldelight.coroutines)
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.koin.test)
         }
         commonTest {
             kotlin.srcDir("../Pertemuan-6/src/commonTest/kotlin")
+            kotlin.srcDir("../Pertemuan-10/src/commonTest/kotlin")
         }
     }
 }
