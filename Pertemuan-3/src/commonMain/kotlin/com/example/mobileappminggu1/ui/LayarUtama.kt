@@ -17,11 +17,15 @@ fun laporanBelumSelesaiTerbaru(daftar: List<Laporan>): List<Laporan> = daftar
     .sortedByDescending { it.waktu }
 
 @Composable
-fun LayarUtama(daftar: List<Laporan>, modifier: Modifier = Modifier) {
+fun LayarUtama(
+    daftar: List<Laporan>,
+    modifier: Modifier = Modifier,
+    onKlikLaporan: (Laporan) -> Unit = {},
+) {
     val hasil = laporanBelumSelesaiTerbaru(daftar)
     LazyColumn(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { SapaanPelapor("Firman", daftar.size) }
         item { Text("Belum selesai - terbaru di atas") }
-        items(hasil, key = { it.id }) { KartuLaporan(it, onKlik = {}) }
+        items(hasil, key = { it.id }) { KartuLaporan(it, onKlik = { onKlikLaporan(it) }) }
     }
 }

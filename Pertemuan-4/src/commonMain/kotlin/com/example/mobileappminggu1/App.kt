@@ -1,0 +1,100 @@
+package com.example.mobileappminggu1
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.example.mobileappminggu1.data.RepositoriPertemuan4
+import com.example.mobileappminggu1.navigasi.RuteBeranda
+import com.example.mobileappminggu1.navigasi.RuteDetail
+import com.example.mobileappminggu1.navigasi.RuteForm
+import com.example.mobileappminggu1.navigasi.RuteProfil
+import com.example.mobileappminggu1.navigasi.RuteRiwayat
+import com.example.mobileappminggu1.navigasi.pindahTab
+import com.example.mobileappminggu1.ui.FormLaporanScreen
+import com.example.mobileappminggu1.ui.LayarDaftarLazy
+import com.example.mobileappminggu1.ui.LayarUtama
+import com.example.mobileappminggu1.ui.detail.DetailViewModel
+import com.example.mobileappminggu1.ui.detail.LayarDetail
+
+private data class Tab(val nama: String, val rute: Any)
+
+private val tabBawah = listOf(
+    Tab("Beranda", RuteBeranda),
+    Tab("Riwayat", RuteRiwayat),
+    Tab("Profil", RuteProfil),
+)
+
+@Composable
+fun App() {
+    MaterialTheme {
+        val nav = rememberNavController()
+        val repository = remember { RepositoriPertemuan4() }
+        val daftar by repository.daftar.collectAsStateWithLifecycle()
+        val entri by nav.currentBackStackEntryAsState()
+        val tujuan = entri?.destination
+        val diTab = tabBawah.any { tujuan?.hasRoute(it.rute::class) == true }
+
+        Scaffold(
+            bottomBar = {
+                if (diTab) {
+                    NavigationBar {
+                        tabBawah.forEach { tab ->
+                            NavigationBarItem(
+                                selected = tujuan?.hasRoute(tab.rute::class) == true,
+                                onClick = { pindahTab(nav, tab.rute) },
+                                icon = { Text(tab.nama.take(1)) },
+                                label = { Text(tab.nama) },
+                            )
+                        }
+                    }
+                }
+            },
+            floatingActionButton = {
+                if (tujuan?.hasRoute(RuteBeranda::class) == true) {
+                    FloatingActionButton(onClick = { nav.navigate(RuteForm) }) { Text("+") }
+                }
+            },
+        ) { jarak ->
+            NavHost(
+                navController = nav,
+                startDestination = RuteBeranda,
+                modifier = Modifier.padding(jarak),
+            ) {
+                composable<RuteBeranda> {
+                    LayarUtama(
+                        daftar = daftar,
+                        onKlikLaporan = { nav.navigate(RuteDetail(it.id)) },
+                    )
+                }
+                composable<RuteRiwayat> { LayarDaftarLazy(daftar) }
+                composable<RuteProfil> { Text("Profil Firman Luthfiansyah\nNIM: 124140044") }
+                composable<RuteForm> {
+                    FormLaporanScreen(
+                        selesai = { nav.popBackStack() },
+                        onBatal = { nav.popBackStack() },
+                    )
+                }
+                composable<RuteDetail> { backStackEntry ->
+                    val rute = backStackEntry.toRoute<RuteDetail>()
+                    val viewModel = remember(rute.id) { DetailViewModel(rute.id, repository) }
+                    LayarDetail(viewModel, onKembali = { nav.popBackStack() })
+                }
+            }
+        }
+    }
+}

@@ -1,6 +1,6 @@
 # Pertemuan 3
 
-Implementasi soal Pertemuan 3 menggunakan package proyek Anda dan sekarang source code-nya benar-benar berada di folder ini:
+Implementasi soal Pertemuan 3 menggunakan package proyek Anda dan source komponen UI berada di folder ini. Entry point aplikasi sekarang berada di `Pertemuan-4` agar hasil navigasi Pertemuan 4 dapat dijalankan dan tetap menampilkan layar laporan Pertemuan 3.
 
 - `src/commonMain/kotlin/com/example/mobileappminggu1/App.kt`
 - `src/commonMain/kotlin/com/example/mobileappminggu1/ui/`

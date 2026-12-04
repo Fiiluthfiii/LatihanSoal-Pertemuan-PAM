@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -36,6 +37,7 @@ kotlin {
         commonMain {
             kotlin.srcDir("../Pertemuan-2/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-3/src/commonMain/kotlin")
+            kotlin.srcDir("../Pertemuan-4/src/commonMain/kotlin")
         }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
@@ -51,6 +53,8 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.navigation.compose)
+            implementation(libs.kotlinx.serialization.json)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
