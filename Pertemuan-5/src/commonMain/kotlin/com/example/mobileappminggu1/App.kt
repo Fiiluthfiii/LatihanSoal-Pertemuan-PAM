@@ -20,21 +20,21 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.example.mobileappminggu1.data.RepositoriLaporanJaringan
+import com.example.mobileappminggu1.data.RepositoriLaporanOffline
 import com.example.mobileappminggu1.data.SumberLaporanJaringanApi
 import com.example.mobileappminggu1.data.jaringan.Api
 import com.example.mobileappminggu1.data.jaringan.buatHttpClient
+import com.example.mobileappminggu1.data.local.DatabaseDriverFactory
+import com.example.mobileappminggu1.data.local.LaporanDatabase
+import com.example.mobileappminggu1.data.SumberLaporanOffline
 import com.example.mobileappminggu1.navigasi.RuteBeranda
 import com.example.mobileappminggu1.navigasi.RuteDetail
 import com.example.mobileappminggu1.navigasi.RuteForm
 import com.example.mobileappminggu1.navigasi.RuteProfil
 import com.example.mobileappminggu1.navigasi.RuteRiwayat
 import com.example.mobileappminggu1.navigasi.pindahTab
-import com.example.mobileappminggu1.ui.form.FormLaporanPertemuan4
 import com.example.mobileappminggu1.ui.form.FormLaporanJaringanScreen
 import com.example.mobileappminggu1.ui.LayarDaftarJaringan
-import com.example.mobileappminggu1.ui.LayarDaftarLazy
-import com.example.mobileappminggu1.ui.LayarUtama
 import com.example.mobileappminggu1.ui.detail.DetailViewModel
 import com.example.mobileappminggu1.ui.detail.LayarDetail
 import kotlinx.coroutines.launch
@@ -48,13 +48,20 @@ private val tabBawah = listOf(
 )
 
 @Composable
-fun App() {
+fun App(databaseDriverFactory: DatabaseDriverFactory) {
     MaterialTheme {
         val nav = rememberNavController()
-        val repository = remember {
-            RepositoriLaporanJaringan(SumberLaporanJaringanApi(Api(buatHttpClient())))
-        }
         val scope = rememberCoroutineScope()
+        val database = remember { LaporanDatabase(databaseDriverFactory.createDriver()) }
+        val penyimpananDraft = remember { PenyimpananDraft(database) }
+        val repository = remember {
+            val api = Api(buatHttpClient())
+            val jaringan = SumberLaporanJaringanApi(api)
+            RepositoriLaporanOffline(
+                lokal = SumberLaporanOffline(database, jaringan),
+                scope = scope,
+            )
+        }
         val daftarState by repository.state.collectAsStateWithLifecycle()
         LaunchedEffect(repository) { repository.segarkan() }
         val entri by nav.currentBackStackEntryAsState()
@@ -105,6 +112,7 @@ fun App() {
                 composable<RuteForm> {
                     FormLaporanJaringanScreen(
                         repository = repository,
+                        penyimpananDraft = penyimpananDraft,
                         selesai = { nav.popBackStack() },
                         onBatal = { nav.popBackStack() },
                     )

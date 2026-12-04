@@ -1,0 +1,38 @@
+CREATE TABLE Laporan (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    waktu INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    fotoUrl TEXT
+);
+
+selectAll:
+SELECT * FROM Laporan ORDER BY waktu DESC;
+
+semua:
+SELECT * FROM Laporan ORDER BY waktu DESC;
+
+selectById:
+SELECT * FROM Laporan WHERE id = ?;
+
+byId:
+SELECT * FROM Laporan WHERE id = ?;
+
+upsert:
+INSERT OR REPLACE INTO Laporan(id, judul, lokasi, deskripsi, waktu, status, fotoUrl)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+simpan:
+INSERT OR REPLACE INTO Laporan(id, judul, lokasi, deskripsi, waktu, status, fotoUrl)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM Laporan WHERE id = ?;
+
+deleteAll:
+DELETE FROM Laporan;
+
+hapusSemua:
+DELETE FROM Laporan;

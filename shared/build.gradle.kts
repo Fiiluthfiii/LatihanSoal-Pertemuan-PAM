@@ -6,6 +6,15 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.sqldelight)
+}
+
+sqldelight {
+    databases {
+        create("LaporanDatabase") {
+            packageName.set("com.example.mobileappminggu1.data.local")
+        }
+    }
 }
 
 kotlin {
@@ -40,14 +49,23 @@ kotlin {
             kotlin.srcDir("../Pertemuan-4/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-5/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-6/src/commonMain/kotlin")
+            kotlin.srcDir("../Pertemuan-7/src/commonMain/kotlin")
         }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
             implementation(libs.ktor.client.android)
+            implementation(libs.sqldelight.android)
+        }
+        androidMain {
+            kotlin.srcDir("../Pertemuan-7/src/androidMain/kotlin")
         }
         jvmMain.dependencies {
             implementation(libs.ktor.client.cio)
+            implementation(libs.sqldelight.sqlite)
+        }
+        jvmMain {
+            kotlin.srcDir("../Pertemuan-7/src/jvmMain/kotlin")
         }
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
@@ -64,6 +82,8 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

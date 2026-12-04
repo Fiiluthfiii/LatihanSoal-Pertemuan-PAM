@@ -1,0 +1,13 @@
+CREATE TABLE Preferensi (
+    kunci TEXT NOT NULL PRIMARY KEY,
+    nilai TEXT NOT NULL
+);
+
+selectByKey:
+SELECT nilai FROM Preferensi WHERE kunci = ?;
+
+upsert:
+INSERT OR REPLACE INTO Preferensi(kunci, nilai) VALUES (?, ?);
+
+deleteByKey:
+DELETE FROM Preferensi WHERE kunci = ?;

@@ -15,6 +15,10 @@ sealed interface DaftarLaporanUiState {
     data class Error(val pesan: String) : DaftarLaporanUiState
 }
 
+interface RepositoriLaporan {
+    suspend fun kirim(judul: String, lokasi: String, deskripsi: String): Laporan
+}
+
 interface RepositoriDetail {
     fun pantauSatu(id: Int): kotlinx.coroutines.flow.Flow<Laporan?>
     fun ubahStatus(id: Int, status: StatusLaporan)
@@ -22,7 +26,7 @@ interface RepositoriDetail {
 
 class RepositoriLaporanJaringan(
     private val sumber: SumberLaporanJaringan,
-) : RepositoriDetail {
+) : RepositoriDetail, RepositoriLaporan {
     private val _state = MutableStateFlow<DaftarLaporanUiState>(DaftarLaporanUiState.Memuat)
     val state: StateFlow<DaftarLaporanUiState> = _state.asStateFlow()
     private val _daftar = MutableStateFlow<List<Laporan>>(emptyList())
@@ -38,10 +42,11 @@ class RepositoriLaporanJaringan(
         }
     }
 
-    suspend fun kirim(judul: String, lokasi: String, deskripsi: String) {
+    override suspend fun kirim(judul: String, lokasi: String, deskripsi: String): Laporan {
         val baru = sumber.kirim(judul, lokasi, deskripsi)
         _daftar.value = listOf(baru) + _daftar.value
         _state.value = DaftarLaporanUiState.Berhasil(_daftar.value)
+        return baru
     }
 
     override fun pantauSatu(id: Int) = _daftar.map { semua -> semua.find { it.id == id } }
