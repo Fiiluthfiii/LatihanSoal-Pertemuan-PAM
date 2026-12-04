@@ -1,5 +1,8 @@
 # Pertemuan 8
 
-Folder khusus kode tugas Pertemuan 8.
+Implementasi platform-specific untuk proyek MobileAppMinggu1.
 
-Soal Pertemuan 8 belum tersedia di percakapan ini, jadi kode tidak dibuat dengan asumsi agar tidak salah materi.
+- `Platform8.kt` berisi API common dan `PemberitahuPalsu`.
+- `Platform8.android.kt` berisi vibrator Android dan tombol membuka pengaturan aplikasi.
+- `Platform8.desktop.kt` berisi implementasi desktop yang aman sebagai no-op.
+- Izin kamera ditambahkan pada `androidApp/src/main/AndroidManifest.xml`.

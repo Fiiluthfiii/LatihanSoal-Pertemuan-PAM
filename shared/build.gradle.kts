@@ -50,6 +50,7 @@ kotlin {
             kotlin.srcDir("../Pertemuan-5/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-6/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-7/src/commonMain/kotlin")
+            kotlin.srcDir("../Pertemuan-8/src/commonMain/kotlin")
         }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
@@ -59,6 +60,7 @@ kotlin {
         }
         androidMain {
             kotlin.srcDir("../Pertemuan-7/src/androidMain/kotlin")
+            kotlin.srcDir("../Pertemuan-8/src/androidMain/kotlin")
         }
         jvmMain.dependencies {
             implementation(libs.ktor.client.cio)
@@ -66,6 +68,7 @@ kotlin {
         }
         jvmMain {
             kotlin.srcDir("../Pertemuan-7/src/jvmMain/kotlin")
+            kotlin.srcDir("../Pertemuan-8/src/jvmMain/kotlin")
         }
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
