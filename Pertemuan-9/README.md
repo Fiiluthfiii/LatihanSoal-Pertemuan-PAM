@@ -1,5 +1,10 @@
-# Pertemuan 9
+# Pertemuan 9 — Integrasi AI API
 
-Folder khusus kode tugas Pertemuan 9.
+Implementasi Pertemuan 9 untuk aplikasi LaporKampus ada di:
 
-Soal Pertemuan 9 belum tersedia di percakapan ini, jadi kode tidak dibuat dengan asumsi agar tidak salah materi.
+- `src/commonMain/.../ai/P9Gemini.kt`: `susunPrompt`, `Skema`, `SKEMA_SARAN`, `SaranLaporan`, DTO Gemini, `AsistenPalsu`, `AsistenGemini`, dan `AsistenGagal`.
+- `src/commonMain/.../ui/asisten`: empat keadaan layar `Kosong`, `Memuat`, `Saran`, dan `Gagal`.
+
+Layar dapat dibuka dari menu Profil melalui tombol **Buka Asisten Laporan**. Mode aplikasi menggunakan `AsistenPalsu`, sehingga dapat diuji tanpa internet. Untuk memakai Gemini, buat `AsistenGemini(httpClient, apiKey)` dan ambil `apiKey` dari `local.properties`; jangan menulis nilai key di source code atau commit.
+
+Data yang tidak boleh dikirim ke AI: NIM, nomor telepon, alamat lengkap, token/API key, password, foto yang memuat wajah atau dokumen pribadi, serta data pribadi pelapor yang tidak diperlukan untuk menganalisis laporan.

@@ -6,4 +6,5 @@ import kotlinx.serialization.Serializable
 @Serializable data object RuteRiwayat
 @Serializable data object RuteProfil
 @Serializable data object RuteForm
+@Serializable data object RuteAsisten
 @Serializable data class RuteDetail(val id: Int)

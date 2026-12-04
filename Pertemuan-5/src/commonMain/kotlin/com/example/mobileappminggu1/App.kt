@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
@@ -27,7 +28,9 @@ import com.example.mobileappminggu1.data.jaringan.buatHttpClient
 import com.example.mobileappminggu1.data.local.DatabaseDriverFactory
 import com.example.mobileappminggu1.data.local.LaporanDatabase
 import com.example.mobileappminggu1.data.SumberLaporanOffline
+import com.example.mobileappminggu1.ai.AsistenPalsu
 import com.example.mobileappminggu1.navigasi.RuteBeranda
+import com.example.mobileappminggu1.navigasi.RuteAsisten
 import com.example.mobileappminggu1.navigasi.RuteDetail
 import com.example.mobileappminggu1.navigasi.RuteForm
 import com.example.mobileappminggu1.navigasi.RuteProfil
@@ -37,6 +40,8 @@ import com.example.mobileappminggu1.ui.form.FormLaporanJaringanScreen
 import com.example.mobileappminggu1.ui.LayarDaftarJaringan
 import com.example.mobileappminggu1.ui.detail.DetailViewModel
 import com.example.mobileappminggu1.ui.detail.LayarDetail
+import com.example.mobileappminggu1.ui.asisten.AsistenViewModel
+import com.example.mobileappminggu1.ui.asisten.LayarAsistenP9
 import kotlinx.coroutines.launch
 
 private data class Tab(val nama: String, val rute: Any)
@@ -108,7 +113,21 @@ fun App(databaseDriverFactory: DatabaseDriverFactory) {
                         onKlikLaporan = { nav.navigate(RuteDetail(it.id)) },
                     )
                 }
-                composable<RuteProfil> { Text("Profil Firman Luthfiansyah\nNIM: 124140044") }
+                composable<RuteProfil> {
+                    androidx.compose.foundation.layout.Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text("Profil Firman Luthfiansyah\nNIM: 124140044")
+                        androidx.compose.material3.Button(onClick = { nav.navigate(RuteAsisten) }) {
+                            Text("Buka Asisten Laporan")
+                        }
+                    }
+                }
+                composable<RuteAsisten> {
+                    val viewModel = remember { AsistenViewModel(AsistenPalsu()) }
+                    LayarAsistenP9(viewModel)
+                }
                 composable<RuteForm> {
                     FormLaporanJaringanScreen(
                         repository = repository,
