@@ -38,6 +38,7 @@ kotlin {
             kotlin.srcDir("../Pertemuan-2/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-3/src/commonMain/kotlin")
             kotlin.srcDir("../Pertemuan-4/src/commonMain/kotlin")
+            kotlin.srcDir("../Pertemuan-5/src/commonMain/kotlin")
         }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)

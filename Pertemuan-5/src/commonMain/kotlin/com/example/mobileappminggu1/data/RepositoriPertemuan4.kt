@@ -17,4 +17,15 @@ class RepositoriPertemuan4 {
     fun ubahStatus(id: Int, status: StatusLaporan) {
         _daftar.value = _daftar.value.map { if (it.id == id) it.copy(status = status) else it }
     }
+
+    fun simpan(judul: String, lokasi: String, deskripsi: String) {
+        val idBaru = (_daftar.value.maxOfOrNull { it.id } ?: 0) + 1
+        _daftar.value = _daftar.value + Laporan(
+            id = idBaru,
+            judul = judul,
+            lokasi = lokasi,
+            deskripsi = deskripsi,
+            waktu = idBaru.toLong(),
+        )
+    }
 }

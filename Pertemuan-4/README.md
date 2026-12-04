@@ -1,16 +1,11 @@
-# Pertemuan 4
+# Pertemuan 4 — State, Event, dan ViewModel
 
-# Pertemuan 4
+Implementasi tugas menggunakan package `com.example.mobileappminggu1`.
 
-Implementasi tugas navigasi Compose berada di folder ini.
+1. `latihan/StateDasar.kt` berisi contoh state biasa dan `println("AC")`.
+2. `latihan/StateDanEvent.kt` membandingkan `remember`, `rememberSaveable`, state hoisting, serta contoh `StateFlow`.
+3. `ui/form/KolomTeks.kt` adalah composable stateless untuk judul, lokasi, dan deskripsi.
+4. `ui/form/FormLaporanViewModel.kt` menyimpan `FormLaporanUiState` menggunakan `StateFlow`, validasi judul minimal 3 huruf, dan event `kosongkan`.
+5. `ui/form/FormLaporanPertemuan4.kt` menghubungkan ViewModel ke UI dan menyimpan laporan ke daftar aplikasi.
 
-- `navigasi/Rute.kt`: lima route serializable (`Beranda`, `Riwayat`, `Profil`, `Form`, dan `Detail(id)`).
-- `navigasi/Navigasi.kt`: `pindahTab` dengan `popUpTo`, `saveState`, `launchSingleTop`, dan `restoreState`.
-- `ui/detail/DetailViewModel.kt`: `DetailUiState` untuk `Memuat`, `Ditemukan`, dan `TidakDitemukan`.
-- `ui/detail/LayarDetail.kt`: layar detail dan perubahan status reaktif.
-- `ui/FormLaporanScreen.kt`: parameter `selesai` dan `LaunchedEffect` setelah pengiriman.
-- `App.kt`: `NavHost`, lima route, tiga tab menu bawah, dan navigasi ke detail.
-
-Pengujian route string yang salah, misalnya `nav.navigate("detail/abc")`, sengaja tidak dimasukkan ke source yang dikompilasi karena memang menghasilkan error runtime. Route yang benar adalah `nav.navigate(RuteDetail(id))`.
-
-Catatan back stack: `navigate` polos menambah entri setiap kali tab ditekan. `pindahTab` memperbaikinya dengan `popUpTo`, `launchSingleTop`, dan `restoreState`, sehingga tab tidak menumpuk dan isi tab dapat dipulihkan.
+Form ini dibuka melalui tombol `+` pada layar Beranda. Setelah judul, lokasi, dan deskripsi valid dikirim, laporan baru masuk ke daftar dan dapat dilihat pada layar Beranda/Riwayat.

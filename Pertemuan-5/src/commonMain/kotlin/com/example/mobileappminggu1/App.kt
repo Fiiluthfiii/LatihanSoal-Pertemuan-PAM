@@ -25,7 +25,7 @@ import com.example.mobileappminggu1.navigasi.RuteForm
 import com.example.mobileappminggu1.navigasi.RuteProfil
 import com.example.mobileappminggu1.navigasi.RuteRiwayat
 import com.example.mobileappminggu1.navigasi.pindahTab
-import com.example.mobileappminggu1.ui.FormLaporanScreen
+import com.example.mobileappminggu1.ui.form.FormLaporanPertemuan4
 import com.example.mobileappminggu1.ui.LayarDaftarLazy
 import com.example.mobileappminggu1.ui.LayarUtama
 import com.example.mobileappminggu1.ui.detail.DetailViewModel
@@ -84,8 +84,11 @@ fun App() {
                 composable<RuteRiwayat> { LayarDaftarLazy(daftar) }
                 composable<RuteProfil> { Text("Profil Firman Luthfiansyah\nNIM: 124140044") }
                 composable<RuteForm> {
-                    FormLaporanScreen(
-                        selesai = { nav.popBackStack() },
+                    FormLaporanPertemuan4(
+                        selesai = { judul, lokasi, deskripsi ->
+                            repository.simpan(judul, lokasi, deskripsi)
+                            nav.popBackStack()
+                        },
                         onBatal = { nav.popBackStack() },
                     )
                 }
